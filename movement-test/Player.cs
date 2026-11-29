@@ -21,7 +21,6 @@ public partial class Player : CharacterBody2D
 		Vector2 direction = Input.GetVector("move_left", "move_right", "jump", "force_down");
 		float axis = Input.GetAxis("move_left", "move_right");
 
-
 		// Add the gravity.
 		if (!IsOnFloor())
 		{
@@ -40,18 +39,17 @@ public partial class Player : CharacterBody2D
 			velocity.Y *= 0.5f;
 		}
 
-		if (axis != 0 && IsOnFloor())
+		if (axis != 0)
 		{
 			velocity.X = axis * Speed;
 		}
-		else
+		else if (IsOnFloor())
 		{
 			// Apply friction when no input is detected
-			velocity.X = Mathf.MoveToward(velocity.X, 0, Speed / 2f * (float)delta);
+			velocity.X = Mathf.MoveToward(velocity.X, 0, Speed * (float)delta);
 		}
-		
 
-		Velocity = velocity;
+			Velocity = velocity;
 		EmitSignal(SignalName.VelocityVector,
 			(MathF.Truncate(velocity.X * 10f) / 10f).ToString("0.#"),
 			(MathF.Truncate(velocity.Y * 10f) / 10f).ToString("0.#")
