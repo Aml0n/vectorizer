@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://80jhr77acf0b"]
+
+[ext_resource type="Script" uid="uid://dbkwte4gi3y31" path="res://Level.cs" id="1_0b4ue"]
+[ext_resource type="PackedScene" uid="uid://laij4cwcev7h" path="res://player.tscn" id="1_u52ul"]
+[ext_resource type="PackedScene" uid="uid://dkw2qdh3o77b6" path="res://hud.tscn" id="3_oi3di"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6mdfc"]
+size = Vector2(1152, 120)
+
+[node name="level" type="Node2D" unique_id=258940013]
+script = ExtResource("1_0b4ue")
+
+[node name="Player" parent="." unique_id=107669414 instance=ExtResource("1_u52ul")]
+position = Vector2(400, 88)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=885153696]
+position = Vector2(-256, 264)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=217906946]
+position = Vector2(832, 324)
+shape = SubResource("RectangleShape2D_6mdfc")
+
+[node name="HUD" parent="." unique_id=643465681 instance=ExtResource("3_oi3di")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 576.0
+offset_top = 264.0
+offset_right = 576.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=56345747]
+position = Vector2(-877.71436, 264)
+scale = Vector2(3.4285717, 1)
+color = Color(0.46423507, 0.46423507, 0.46423507, 1)
+polygon = PackedVector2Array(256, 264, 592, 264, 592, 384, 256, 384)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1424365187]
+z_index = -50
+offset_right = 1152.0
+offset_bottom = 653.0
+color = Color(0.85821766, 0.85821784, 0.8582178, 1)
+
+[connection signal="VelocityVector" from="Player" to="." method="OnPlayerVelocityVector"]
