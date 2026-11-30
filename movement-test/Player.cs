@@ -51,9 +51,9 @@ public partial class Player : CharacterBody2D
 		else if (_forceDownState == ForceDownState.Dropping)
 		{
 			_forceDownState = ForceDownState.Inactive;
-			velocity.Y = 1000;
-			velocity.X = 0;
+			velocity = new Vector2(0, 1000);
 		}
+
 
 		// Add the gravity.
 		if (!IsOnFloor())
@@ -78,14 +78,25 @@ public partial class Player : CharacterBody2D
 		}
 
 		// Handles horizonal movement + ground friction.
-		if (axis != 0 && IsOnFloor())
+		if (axis != 0 && IsOnFloor() && !Input.IsActionPressed("force_down"))
 		{
 			velocity.X = Mathf.MoveToward(velocity.X, axis * Speed, 10 * Speed * (float)delta);
 		}
 		else if (IsOnFloor())
 		{
-			// Apply friction when no input is detected
-			velocity.X = Mathf.MoveToward(velocity.X, 0, Speed * (float)delta);
+			float dragAcceleration = Speed * (float)delta;
+			if (Input.IsActionPressed("force_down"))
+			{
+				dragAcceleration *= 5;
+			}
+
+			velocity.X = Mathf.MoveToward(velocity.X, 0, dragAcceleration);
+		}
+
+		if (!IsOnFloor() && Input.IsActionJustPressed("twirl"))
+		{
+			velocity.Y = -50;
+			velocity.X *= 0.80f;
 		}
 
 		Velocity = velocity;

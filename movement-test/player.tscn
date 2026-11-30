@@ -18,7 +18,7 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_4flbx")
 
 [node name="ForceDownTimer" type="Timer" parent="." unique_id=1169653479]
-wait_time = 0.5
+wait_time = 0.25
 one_shot = true
 script = ExtResource("3_i3pqv")
 
