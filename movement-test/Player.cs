@@ -54,7 +54,6 @@ public partial class Player : CharacterBody2D
 			velocity = new Vector2(0, 1000);
 		}
 
-
 		// Add the gravity.
 		if (!IsOnFloor())
 		{
@@ -93,6 +92,8 @@ public partial class Player : CharacterBody2D
 			velocity.X = Mathf.MoveToward(velocity.X, 0, dragAcceleration);
 		}
 
+
+		// Handle twirl.
 		if (!IsOnFloor() && Input.IsActionJustPressed("twirl"))
 		{
 			velocity.Y = -50;
