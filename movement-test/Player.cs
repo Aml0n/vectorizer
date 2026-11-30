@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using Godot;
 
 public partial class Player : CharacterBody2D
@@ -9,22 +10,54 @@ public partial class Player : CharacterBody2D
 	[Signal]
 	public delegate void JumpEventHandler(string velocityX);
 
+	[Signal]
+	public delegate void ForceDownPressedEventHandler();
+
 	public const float Speed = 500.0f;
-	public const float JumpVelocity = -600.0f;
+	public const float JumpVelocity = -700.0f;
+
+	private bool _isForceDown = false;
+
+	private void ForceDown(Vector2 velocity)
+	{
+		_isForceDown = true;
+		
+		velocity.X = 0;
+		velocity.Y = 1000;
+	}
+
+	private void OnForceDownTimerTimeout()
+	{
+		_isForceDown = false;
+	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
 
-		// Get the input direction and handle the movement/deceleration.
-		// As good practice, you should replace UI actions with custom gameplay actions.
-		Vector2 direction = Input.GetVector("move_left", "move_right", "jump", "force_down");
+		// Gets the axis value for horizontal movement. -1, 0, or 1.
 		float axis = Input.GetAxis("move_left", "move_right");
 
+		// Handle force down.
+		if (Input.IsActionJustPressed("force_down"))
+		{
+			_isForceDown = true;
+			EmitSignal(SignalName.ForceDownPressed);
+		}
+
+		if (_isForceDown)
+		{
+			return;
+		}
+		
 		// Add the gravity.
 		if (!IsOnFloor())
 		{
 			velocity += GetGravity() * (float)delta;
+			if (axis !=0)
+			{
+				velocity.X = Mathf.MoveToward(velocity.X, axis * Speed, Speed * (float)delta);
+			}
 		}
 
 		// Handle Jump.
@@ -39,7 +72,8 @@ public partial class Player : CharacterBody2D
 			velocity.Y *= 0.5f;
 		}
 
-		if (axis != 0)
+		// Handles horizonal movement + ground friction.
+		if (axis != 0 && IsOnFloor())
 		{
 			velocity.X = axis * Speed;
 		}
@@ -49,7 +83,7 @@ public partial class Player : CharacterBody2D
 			velocity.X = Mathf.MoveToward(velocity.X, 0, Speed * (float)delta);
 		}
 
-			Velocity = velocity;
+		Velocity = velocity;
 		EmitSignal(SignalName.VelocityVector,
 			(MathF.Truncate(velocity.X * 10f) / 10f).ToString("0.#"),
 			(MathF.Truncate(velocity.Y * 10f) / 10f).ToString("0.#")

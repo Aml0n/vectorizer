@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dj5q5hgmqvcxv" path="res://assets/Untitled1_20261127122337.PNG" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://f5tvcgj3t70s" path="res://Player.cs" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://c6dgsuuxgaw2q" path="res://ForceDownTimer.cs" id="3_i3pqv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6mdfc"]
 radius = 37.054016
@@ -15,3 +16,11 @@ shape = SubResource("CircleShape2D_6mdfc")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1173694476]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_4flbx")
+
+[node name="ForceDownTimer" type="Timer" parent="." unique_id=1169653479]
+wait_time = 0.5
+one_shot = true
+script = ExtResource("3_i3pqv")
+
+[connection signal="ForceDownPressed" from="." to="ForceDownTimer" method="OnForceDownPressed"]
+[connection signal="timeout" from="ForceDownTimer" to="." method="OnForceDownTimerTimeout"]
