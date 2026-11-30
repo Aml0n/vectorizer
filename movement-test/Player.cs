@@ -16,19 +16,18 @@ public partial class Player : CharacterBody2D
 	public const float Speed = 500.0f;
 	public const float JumpVelocity = -700.0f;
 
-	private bool _isForceDown = false;
-
-	private void ForceDown(Vector2 velocity)
+	private enum ForceDownState
 	{
-		_isForceDown = true;
-		
-		velocity.X = 0;
-		velocity.Y = 1000;
+		Inactive,
+		Held,
+		Dropping
 	}
+
+	private ForceDownState _forceDownState;
 
 	private void OnForceDownTimerTimeout()
 	{
-		_isForceDown = false;
+		_forceDownState = ForceDownState.Dropping;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -39,22 +38,28 @@ public partial class Player : CharacterBody2D
 		float axis = Input.GetAxis("move_left", "move_right");
 
 		// Handle force down.
-		if (Input.IsActionJustPressed("force_down"))
+		if (Input.IsActionJustPressed("force_down") && !IsOnFloor())
 		{
-			_isForceDown = true;
+			_forceDownState = ForceDownState.Held;
 			EmitSignal(SignalName.ForceDownPressed);
 		}
 
-		if (_isForceDown)
+		if (_forceDownState == ForceDownState.Held)
 		{
 			return;
 		}
-		
+		else if (_forceDownState == ForceDownState.Dropping)
+		{
+			_forceDownState = ForceDownState.Inactive;
+			velocity.Y = 1000;
+			velocity.X = 0;
+		}
+
 		// Add the gravity.
 		if (!IsOnFloor())
 		{
 			velocity += GetGravity() * (float)delta;
-			if (axis !=0)
+			if (axis != 0)
 			{
 				velocity.X = Mathf.MoveToward(velocity.X, axis * Speed, Speed * (float)delta);
 			}
@@ -75,7 +80,7 @@ public partial class Player : CharacterBody2D
 		// Handles horizonal movement + ground friction.
 		if (axis != 0 && IsOnFloor())
 		{
-			velocity.X = axis * Speed;
+			velocity.X = Mathf.MoveToward(velocity.X, axis * Speed, 10 * Speed * (float)delta);
 		}
 		else if (IsOnFloor())
 		{
