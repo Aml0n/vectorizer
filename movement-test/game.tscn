@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dklebt1gfatru"]
+
+[ext_resource type="PackedScene" uid="uid://dkw2qdh3o77b6" path="res://hud.tscn" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://laij4cwcev7h" path="res://player.tscn" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://80jhr77acf0b" path="res://level.tscn" id="3_7jktm"]
+
+[node name="Game" type="Node" unique_id=1166163689]
+
+[node name="HUD" parent="." unique_id=643465681 instance=ExtResource("1_feb5d")]
+offset_left = 576.0
+offset_top = 324.0
+offset_right = 576.0
+offset_bottom = 324.0
+
+[node name="Player" parent="." unique_id=107669414 instance=ExtResource("2_fc0e3")]
+position = Vector2(336, 148)
+
+[node name="Level" parent="." unique_id=258940013 instance=ExtResource("3_7jktm")]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1953373989]
+z_index = -50
+offset_right = 1152.0
+offset_bottom = 653.0
+color = Color(0.85821766, 0.85821784, 0.8582178, 1)
+
+[connection signal="VelocityVector" from="Player" to="HUD" method="UpdateVelocityLabel"]

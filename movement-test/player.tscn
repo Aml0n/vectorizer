@@ -10,10 +10,10 @@ radius = 37.054016
 [node name="Player" type="CharacterBody2D" unique_id=107669414]
 script = ExtResource("1_onrkg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1470016394]
+[node name="PlayerHitBox" type="CollisionShape2D" parent="." unique_id=1470016394]
 shape = SubResource("CircleShape2D_6mdfc")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1173694476]
+[node name="PlayerAsset" type="Sprite2D" parent="." unique_id=1173694476]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_4flbx")
 

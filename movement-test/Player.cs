@@ -108,4 +108,13 @@ public partial class Player : CharacterBody2D
 
 		MoveAndSlide();
 	}
+
+    public override void _Process(double delta)
+    {
+        if (Input.IsActionJustPressed("place_bounce"))
+		{
+			
+		}
+    }
+
 }

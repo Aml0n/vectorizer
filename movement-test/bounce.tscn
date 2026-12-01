@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b8nukyagtxc2k"]
+
+[ext_resource type="Texture2D" uid="uid://ccepbmxem2sj3" path="res://icon.svg" id="1_6do1r"]
+
+[node name="Bounce" type="Node2D" unique_id=1243490740]
+
+[node name="BounceAsset" type="Sprite2D" parent="." unique_id=564567417]
+texture = ExtResource("1_6do1r")
