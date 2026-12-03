@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using Godot;
 
 public partial class Player : CharacterBody2D
@@ -12,6 +13,9 @@ public partial class Player : CharacterBody2D
 
 	[Signal]
 	public delegate void ForceDownPressedEventHandler();
+
+	[Signal]
+	public delegate void PlaceBounceEventHandler(Vector2 position);
 
 	public const float Speed = 500.0f;
 	public const float JumpVelocity = -700.0f;
@@ -113,7 +117,8 @@ public partial class Player : CharacterBody2D
     {
         if (Input.IsActionJustPressed("place_bounce"))
 		{
-			
+			Vector2 playerPosition = GlobalPosition;
+			EmitSignal(SignalName.PlaceBounce, Position);
 		}
     }
 
